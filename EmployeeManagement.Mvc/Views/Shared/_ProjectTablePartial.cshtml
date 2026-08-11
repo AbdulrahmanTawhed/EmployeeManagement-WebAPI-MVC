@@ -1,0 +1,36 @@
+@model IEnumerable<EmployeeManagement.Mvc.Models.Project>
+
+<table class="table table-striped table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Budget</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var proj in Model)
+            {
+                <tr>
+                    <td>@proj.ProjectName</td>
+                    <td>@proj.StartDate</td>
+                    <td>@proj.EndDate</td>
+                    <td>@proj.Budget</td>
+                    <td>
+                        <a asp-controller="Project" asp-action="Details" asp-route-id="@proj.ProjectId" class="btn btn-info btn-sm">Details</a>
+                        <a asp-controller="Project" asp-action="Edit" asp-route-id="@proj.ProjectId" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-controller="Project" asp-action="Delete" asp-route-id="@proj.ProjectId" class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="5" class="text-center">No projects found</td></tr>
+        }
+    </tbody>
+</table>

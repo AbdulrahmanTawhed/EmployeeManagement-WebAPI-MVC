@@ -1,0 +1,11 @@
+@model IEnumerable<EmployeeManagement.Mvc.Models.EmployeeProject>
+@{
+    ViewData["Title"] = "Project Assignments";
+}
+
+<h2>Employee &rarr; Project Assignments</h2>
+<p class="text-muted">Who is working on which project (many-to-many).</p>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Assign Employee to Project</a>
+
+<partial name="_EmployeeProjectTablePartial" model="@Model" />

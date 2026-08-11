@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Welcome to Employee Management</h1>
+<p class="text-muted">This dashboard is rendered by the MVC client, but every number below comes from calling the Web API over HTTP (not from a local database).</p>
+
+<vc:department-summary></vc:department-summary>
+
+<a asp-controller="Employee" asp-action="Index" class="btn btn-primary">Go to Employees</a>
+<a asp-controller="Department" asp-action="Index" class="btn btn-outline-primary">Go to Departments</a>
+<a asp-controller="Project" asp-action="Index" class="btn btn-outline-primary">Go to Projects</a>
+<a asp-controller="EmployeeProject" asp-action="Index" class="btn btn-outline-primary">Go to Assignments</a>

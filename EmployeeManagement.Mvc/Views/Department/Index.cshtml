@@ -1,0 +1,10 @@
+@model IEnumerable<EmployeeManagement.Mvc.Models.Department>
+@{
+    ViewData["Title"] = "Departments List";
+}
+
+<h2>Departments List</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add New Department</a>
+
+<partial name="_DepartmentTablePartial" model="@Model" />

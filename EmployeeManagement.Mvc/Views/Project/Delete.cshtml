@@ -1,0 +1,19 @@
+@model EmployeeManagement.Mvc.Models.Project
+@{
+    ViewData["Title"] = "Delete Project";
+}
+
+<h2>Delete Project</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to delete <strong>@Model.ProjectName</strong>?
+    <br />
+    <small>All employee assignments to this project will also be removed.</small>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ProjectId" />
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

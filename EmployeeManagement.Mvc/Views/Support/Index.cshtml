@@ -1,0 +1,81 @@
+﻿@{
+    ViewData["Title"] = "Customer Support";
+}
+
+<h2>💬 Customer Support</h2>
+<p class="text-muted">Ask about employees, departments, or projects in this system.</p>
+
+<div id="chatBox" class="border rounded p-3 mb-3" style="height:400px; overflow-y:auto; background:#f8f9fa;">
+    <div class="text-muted small">Start the conversation by typing a message below.</div>
+</div>
+
+<div class="input-group">
+    <input type="text" id="chatInput" class="form-control" placeholder="Type your question..." />
+    <button id="sendBtn" class="btn btn-primary">Send</button>
+</div>
+
+@section Scripts {
+    <script>
+        const chatBox = document.getElementById('chatBox');
+        const chatInput = document.getElementById('chatInput');
+        const sendBtn = document.getElementById('sendBtn');
+
+        function addBubble(text, isUser) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'd-flex mb-2 ' + (isUser ? 'justify-content-end' : 'justify-content-start');
+
+            const bubble = document.createElement('div');
+            bubble.style.maxWidth = '70%';
+            bubble.style.padding = '8px 12px';
+            bubble.style.borderRadius = '12px';
+            bubble.style.background = isUser ? '#0d6efd' : '#e9ecef';
+            bubble.style.color = isUser ? '#fff' : '#000';
+            bubble.innerText = text;
+
+            wrapper.appendChild(bubble);
+            chatBox.appendChild(wrapper);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+
+            addBubble(text, true);
+            chatInput.value = '';
+            sendBtn.disabled = true;
+
+            addBubble('Typing...', false);
+            const typingIndicator = chatBox.lastChild;
+
+            try {
+                const response = await fetch('/Support/SendMessage', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: new URLSearchParams({ 'message': text })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server returned ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                chatBox.removeChild(typingIndicator);
+                addBubble(data.reply, false);
+            } catch (err) {
+                if (typingIndicator && typingIndicator.parentNode === chatBox) {
+                    chatBox.removeChild(typingIndicator);
+                }
+                addBubble('Error: ' + err.message, false);
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+    </script>
+}

@@ -1,0 +1,18 @@
+@model EmployeeManagement.Mvc.Models.EmployeeProject
+@{
+    ViewData["Title"] = "Unassign Employee";
+}
+
+<h2>Remove Assignment</h2>
+
+<div class="alert alert-danger">
+    Are you sure you want to unassign <strong>@Model.EmployeeName</strong> from <strong>@Model.ProjectName</strong>?
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="EmployeeId" />
+    <input type="hidden" asp-for="ProjectId" />
+    <button type="submit" class="btn btn-danger">Yes, Unassign</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

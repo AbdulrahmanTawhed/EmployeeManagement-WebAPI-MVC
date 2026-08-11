@@ -1,0 +1,22 @@
+@model EmployeeManagement.Mvc.Models.Project
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<h2>Project Details</h2>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Name</dt>
+    <dd class="col-sm-9">@Model.ProjectName</dd>
+
+    <dt class="col-sm-3">Start Date</dt>
+    <dd class="col-sm-9">@Model.StartDate</dd>
+
+    <dt class="col-sm-3">End Date</dt>
+    <dd class="col-sm-9">@Model.EndDate</dd>
+
+    <dt class="col-sm-3">Budget</dt>
+    <dd class="col-sm-9">@Model.Budget</dd>
+</dl>
+
+<a asp-action="Index" class="btn btn-secondary">Back to List</a>

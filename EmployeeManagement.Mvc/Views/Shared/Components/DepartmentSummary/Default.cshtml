@@ -1,0 +1,18 @@
+@model IEnumerable<EmployeeManagement.Mvc.ViewModels.DepartmentSummaryVm>
+
+<div class="row row-cols-1 row-cols-md-3 g-3 mb-4">
+    @foreach (var dept in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    @dept.DepartmentName
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">@dept.EmployeeCount Employees</h5>
+                    <p class="card-text">Total Salary: @dept.TotalSalary</p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
