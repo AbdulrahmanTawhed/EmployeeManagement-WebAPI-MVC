@@ -15,6 +15,11 @@ namespace EmployeeManagement.Mvc.Services
 
         public async Task<string> SendMessageAsync(string message, string sessionId)
         {
+            if (_httpClient.BaseAddress is null)
+            {
+                return "Support chat is not configured.";
+            }
+
             try
             {
                 var payload = new ChatRequest { Message = message, SessionId = sessionId };

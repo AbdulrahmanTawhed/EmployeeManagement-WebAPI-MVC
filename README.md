@@ -61,3 +61,18 @@ There is no Migration and no SQL Server here. Data lives in
 with 9 employees across 3 departments. It behaves like a real CRUD (add/edit/delete
 persist while the API process is running), but resets to the seed data whenever the API
 is restarted.
+
+## Support chat (n8n webhook)
+The original n8n Cloud demo trial webhook URL that was previously hardcoded here has
+expired and is no longer in the repository. Support chat is disabled by default until a
+webhook URL is configured.
+
+To enable support chat, set the n8n webhook URL using one of these (the first match wins):
+
+- `dotnet user-secrets set "N8n:WebhookUrl" "<your-n8n-webhook-url>"` (recommended for local development)
+- `"N8n": { "WebhookUrl": "<your-n8n-webhook-url>" }` in `appsettings.json`
+- The `N8N_WEBHOOK_URL` environment variable
+
+The value must be an absolute `http` or `https` URL. If it is unset, empty, or invalid,
+the MVC app still starts and `SupportChatService.SendMessageAsync` returns
+`"Support chat is not configured."` instead of crashing.

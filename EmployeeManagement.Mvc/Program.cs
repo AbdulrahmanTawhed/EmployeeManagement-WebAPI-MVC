@@ -35,12 +35,20 @@ namespace EmployeeManagement.Mvc
                 client.BaseAddress = new Uri(apiBaseUrl);
             });
 
-            var n8nWebhookUrl = "https://abdulrahmantawhed.app.n8n.cloud/webhook/support-chat";
+            var n8nWebhookUrl = builder.Configuration["N8n:WebhookUrl"]
+                ?? Environment.GetEnvironmentVariable("N8N_WEBHOOK_URL");
 
             builder.Services.AddHttpClient<ISupportChatService, SupportChatService>(client =>
             {
-                client.BaseAddress = new Uri(n8nWebhookUrl);
                 client.Timeout = TimeSpan.FromSeconds(30);
+
+                if (!string.IsNullOrWhiteSpace(n8nWebhookUrl)
+                    && Uri.TryCreate(n8nWebhookUrl, UriKind.Absolute, out var webhookUri)
+                    && (webhookUri.Scheme == Uri.UriSchemeHttp
+                        || webhookUri.Scheme == Uri.UriSchemeHttps))
+                {
+                    client.BaseAddress = webhookUri;
+                }
             });
 
             var app = builder.Build();
